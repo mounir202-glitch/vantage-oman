@@ -1,0 +1,29 @@
+VANTAGE — EMPLACEMENTS DES PHOTOS
+=================================
+
+24 images et 1 vidéo sont attendues dans ce dossier. Le site cherche d'abord
+la version .webp, puis .jpg, puis .png. Tant qu'un fichier est absent, un
+emplacement propre s'affiche à l'écran.
+
+NOMS ET FORMATS
+---------------
+hero.mp4                  16:9   5 à 15 s  (vidéo d'accueil, moins de 8 Mo ;
+                                           hero.webm optionnel)
+hero-poster.webp          16:9   1600 px   (image de remplacement de la vidéo,
+                                           affichée pendant le chargement)
+a-propos-1.webp           4:3    1200 px
+a-propos-2.webp           4:3    1200 px
+bien-1-1.webp ... bien-6-3.webp   3:2   1200 px
+                          (6 biens x 3 photos ; la photo -1 est la couverture)
+zone-1.webp ... zone-3.webp       4:5   1000 px
+
+CONSEILS
+--------
+- Exportez en WebP de préférence, sinon JPG ou PNG.
+- Gardez chaque image sous 500 Ko et la vidéo hero.mp4 sous 8 Mo.
+- `npm run optimize-images` ne touche jamais aux fichiers .mp4 et .webm.
+- Les textes alternatifs AR/EN sont définis dans src/data/images.js.
+- `npm run check-images` liste les fichiers présents et manquants.
+- `npm run optimize-images` convertit les PNG en WebP (qualité 80) et déplace
+  les originaux dans le dossier "originaux/" à la racine du projet.
+- Ce fichier LISEZMOI.txt doit rester en place.

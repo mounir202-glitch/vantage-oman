@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b1f33;
+  --color-cream: #f7f6f2;
+  --color-stone: #e6e3dc;
+  --color-bronze: #b08d57;
+  --color-bronze-dark: #8a6b3a;
+  --color-ink: #14202b;
+
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading-ar: "Amiri", "Times New Roman", serif;
+  --font-body-ar: "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --shadow-soft: 0 18px 50px -34px rgb(11 31 51 / 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-body-ar);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bronze-dark);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-bronze);
+    color: #fff;
+  }
+}
+
+.heading-font {
+  font-family: var(--font-heading);
+}
+
+html[lang="ar"] .heading-font {
+  font-family: var(--font-heading-ar);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.vantage-pin-wrap {
+  background: none;
+  border: none;
+}
+
+.vantage-pin {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 32px;
+  height: 40px;
+  padding-top: 3px;
+  clip-path: polygon(50% 100%, 4% 30%, 14% 8%, 50% 0, 86% 8%, 96% 30%);
+  background: var(--color-navy);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.vantage-pin.is-active {
+  background: var(--color-bronze);
+  transform: scale(1.12);
+}
+
+.vantage-pin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-cream);
+}
+
+.vantage-popup {
+  display: grid;
+  gap: 3px;
+  min-width: 170px;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+}
+
+.vantage-popup strong {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  color: var(--color-navy);
+}
+
+.vantage-popup a {
+  margin-top: 5px;
+  color: var(--color-bronze-dark);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.leaflet-container {
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
